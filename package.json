@@ -1,0 +1,9 @@
+{
+	"dependencies": {
+		"@octokit/core": "^7.0.4",
+		"axios": "^1.12.2",
+		"better-sqlite3": "^12.2.0",
+		"dotenv": "^17.2.2",
+		"tqdm": "^2.0.3"
+	}
+}
