@@ -9,7 +9,9 @@ export async function setup() {
       owner TEXT,
       name TEXT,
       is_mirror BOOLEAN,
-      ignore BOOLEAN
+      ignore BOOLEAN,
+      description TEXT,
+      commits INTEGER
     );
   `).run()
   db.prepare(`
@@ -33,10 +35,13 @@ export const gh = {
   get_all: () => db.prepare('SELECT * FROM gh_repos WHERE checked = 0 ORDER BY id').all(),
   lookup_id: (id) => db.prepare('SELECT * FROM gh_repos WHERE id = ?').get(id),
   lookup: (name, owner) => db.prepare('SELECT * FROM gh_repos WHERE name = ? AND owner = ?').get(name, owner),
-  insert: (id, name, owner, is_mirror = false, ignore = false) => db.prepare('INSERT INTO gh_repos (id, name, owner, is_mirror, ignore) VALUES (?, ?, ?, ?, ?)').run(id, name, owner, Number(is_mirror), Number(ignore)),
+  insert: (id, name, owner, description, is_mirror = false, ignore = false, commits = 0) => db.prepare('INSERT INTO gh_repos (id, name, owner, description, is_mirror, ignore, commits) VALUES (?, ?, ?, ?, ?, ?, ?)').run(id, name, owner, description, Number(is_mirror), Number(ignore), commits),
   update: (id, is_mirror, ignore) => db.prepare('UPDATE gh_repos SET is_mirror = ?, ignore = ? WHERE id = ?').run(Number(is_mirror), Number(ignore), id),
+  set_commits: (id, commits) => db.prepare('UPDATE gh_repos SET commits = ? WHERE id = ?').run(commits, id),
+  add_description: (id, description) => db.prepare('UPDATE gh_repos SET description = ? WHERE id = ?').run(description, id),
   delete: (id) => db.prepare('DELETE FROM gh_repos WHERE id = ?').run(id),
   checked: (id) => db.prepare('UPDATE gh_repos SET checked = 1 WHERE id = ?').run(id),
+  replace_name: (id, owner, name) => db.prepare('UPDATE gh_repos SET name = ?, owner = ? WHERE id = ?').run(name, owner, id)
 }
 
 export const mirror = {

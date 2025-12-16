@@ -38,3 +38,15 @@ export async function getRepo(owner, repo) {
   })
   return response.data
 }
+
+export async function getCommitCount(owner, repo) {
+  const response = await octokit.request('GET /repos/{owner}/{repo}/commits', {
+    owner,
+    repo,
+    per_page: 10,
+    headers: {
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
+  })
+  return response.data.length
+}
