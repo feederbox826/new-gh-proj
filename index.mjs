@@ -90,8 +90,8 @@ console.log(`Found ${plugins.length} repos for stash-plugin`)
 await iterateRepos(plugins)
 // const stash = await paginateSearch(`stash created:2019-01..2019-12`)
 // dont iterate on stash, paginate manually
-const query = `stash created:>2025-09`
-for (let page = 1; true; page++) {
+const query = `stash created:>2026-01`
+for (let page = 1; page <=10; page++) {
   const repos = await searchPage(page, query)
   console.log(`Page ${page}: ${repos.data.items.length} repos`)
   await iterateRepos(repos.data.items)
