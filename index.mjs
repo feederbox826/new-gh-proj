@@ -33,7 +33,7 @@ async function parseRepo(ghrepo) {
     // check if description exists
     if (!dbRepo.description || (dbRepo.description.length === 0 && ghrepo.description && ghrepo.description.length > 0)) {
       console.log(`Updating description for repo ${owner}/${name}`)
-      gh.add_description(id, ghrepo.description)
+      gh.add_description(id, ghrepo.description || 'NULL')
     }
     // check if only one commit
     if (!dbRepo.commits || dbRepo.commits === 0) {
